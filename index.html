@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minneapolis Heating & Air Conditioning | Twin Cities HVAC Experts</title>
+<meta name="description" content="Minneapolis Heating & Air Conditioning — trusted HVAC experts serving the Twin Cities. Same-day service, 7+ years experience, 5-star rated.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --base: #0d1117;
+    --mid: #111c2d;
+    --card: #131e30;
+    --accent: #2a7fd4;
+    --accent-h: #4a9ae8;
+    --text: #f0f4f8;
+    --muted: #7a8fa8;
+    --border: rgba(42,127,212,0.15);
+    --border-s: rgba(240,244,248,0.07);
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--base); color: var(--text); font-family: 'Barlow Condensed', sans-serif; font-size: 18px; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+
+  /* NAV */
+  #nav {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 900;
+    background: rgba(13,17,23,0.92); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border); transition: background .3s;
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; height: 68px;
+  }
+  .logo-wrap { display: flex; align-items: center; gap: 12px; }
+  .logo-mark svg { width: 44px; height: 44px; display: block; }
+  .logo-text { display: flex; flex-direction: column; line-height: 1; }
+  .logo-abbr { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: .08em; color: var(--accent); }
+  .logo-full { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
+  .nav-links { display: flex; gap: 6px; align-items: center; }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+    padding: 8px 14px; border-radius: 4px; transition: color .2s, background .2s;
+  }
+  .nav-links a:hover { color: var(--text); background: rgba(42,127,212,0.12); }
+  .nav-cta { background: var(--accent) !important; color: var(--text) !important; border-radius: 4px !important; }
+  .nav-cta:hover { background: var(--accent-h) !important; }
+
+  .burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 8px; z-index: 1010; }
+  .burger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: transform .32s ease, opacity .06s ease; transform-origin: center; }
+  .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .burger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); transition: transform .06s, opacity .06s; }
+  .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none; position: fixed; inset: 0; z-index: 800;
+    background: #0d1117; border-top: 3px solid var(--accent);
+    flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: .1em;
+    color: var(--text); padding: 12px 32px; width: 100%; text-align: center;
+    border-bottom: 1px solid var(--border-s); transition: color .2s, background .2s;
+  }
+  .mobile-menu a:hover { color: var(--accent); background: rgba(42,127,212,0.07); }
+  .mobile-menu .m-cta {
+    margin-top: 16px; background: var(--accent); border-radius: 6px;
+    font-size: 26px; width: auto; border-bottom: none; padding: 14px 40px;
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #0d1117 0%, #0e1a2e 55%, #0b1520 100%);
+    padding: 130px 0 0; position: relative; overflow: hidden;
+  }
+  .hero-bg-grid {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(42,127,212,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(42,127,212,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-glow {
+    position: absolute; top: -200px; left: -200px; width: 700px; height: 700px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(42,127,212,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: .22em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px; overflow: hidden;
+  }
+  .hero-eyebrow::before { content: ''; display: inline-block; width: 32px; height: 1px; background: var(--accent); }
+  .hero-headline-wrap { overflow: hidden; }
+  .hero-line {
+    font-family: 'Bebas Neue', sans-serif; font-size: clamp(58px, 9vw, 110px);
+    line-height: .95; letter-spacing: .01em; display: block;
+    opacity: 0; transform: translateY(60px);
+    animation: slideUp .7s cubic-bezier(.22,1,.36,1) forwards;
+  }
+  .hero-line.l1 { animation-delay: .1s; }
+  .hero-line.l2 { animation-delay: .22s; color: var(--accent); }
+  .hero-line.l3 { animation-delay: .34s; }
+  @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+  .hero-sub {
+    font-size: 18px; font-weight: 400; color: var(--muted); max-width: 480px;
+    line-height: 1.6; margin-top: 28px; opacity: 0; animation: fadeIn .6s .6s forwards;
+  }
+  @keyframes fadeIn { to { opacity: 1; } }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 36px; opacity: 0; animation: fadeIn .6s .75s forwards; }
+  .btn-primary {
+    background: var(--accent); color: #fff; padding: 16px 32px; border-radius: 4px;
+    font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase; border: none; cursor: pointer;
+    transition: background .2s, transform .2s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--accent-h); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--text); padding: 15px 32px; border-radius: 4px;
+    font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase; border: 1px solid rgba(240,244,248,0.25);
+    cursor: pointer; transition: border-color .2s, background .2s, transform .2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-outline:hover { border-color: var(--accent); background: rgba(42,127,212,0.08); transform: translateY(-2px); }
+  .trust-badges {
+    display: flex; gap: 20px; flex-wrap: wrap; margin-top: 40px;
+    opacity: 0; animation: fadeIn .6s .9s forwards;
+  }
+  .badge { display: flex; align-items: center; gap: 8px; font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); letter-spacing: .06em; }
+  .badge svg { color: var(--accent); }
+  .hero-stats {
+    display: flex; gap: 0; margin-top: 64px; border-top: 1px solid var(--border-s);
+    opacity: 0; animation: fadeIn .6s 1.05s forwards;
+  }
+  .stat-item { flex: 1; padding: 28px 24px; border-right: 1px solid var(--border-s); min-width: 0; }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: clamp(32px, 4vw, 48px); color: var(--accent); line-height: 1; }
+  .stat-label { font-size: 13px; color: var(--muted); font-weight: 500; letter-spacing: .06em; margin-top: 4px; }
+  .city-silhouette { position: absolute; bottom: 0; left: 0; right: 0; width: 100%; pointer-events: none; z-index: 1; }
+
+  /* TICKER */
+  .ticker { background: var(--accent); overflow: hidden; padding: 14px 0; position: relative; z-index: 10; }
+  .ticker-track { display: flex; white-space: nowrap; animation: ticker 32s linear infinite; }
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif; font-size: 15px; letter-spacing: .15em;
+    color: #fff; padding: 0 32px; display: inline-flex; align-items: center; gap: 32px;
+  }
+  .ticker-dot { width: 5px; height: 5px; background: rgba(255,255,255,0.5); border-radius: 50%; flex-shrink: 0; }
+
+  /* SECTIONS */
+  .section { padding: 80px 0; }
+  @media(max-width:768px) { .section { padding: 60px 0; } }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .section-eyebrow { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(36px, 5vw, 60px); line-height: 1; letter-spacing: .02em; margin-bottom: 36px; }
+
+  /* SERVICES */
+  #services { background: var(--mid); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 36px; }
+  .service-card {
+    background: var(--card); border: 1px solid var(--border-s); border-radius: 8px;
+    padding: 36px 28px; transition: border-color .3s, transform .3s, box-shadow .3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .3s;
+  }
+  .service-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 16px 48px rgba(42,127,212,0.15); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon { color: var(--accent); margin-bottom: 20px; }
+  .service-name { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: .04em; margin-bottom: 12px; }
+  .service-desc { color: var(--muted); font-size: 16px; line-height: 1.6; font-weight: 400; }
+
+  /* WHY US */
+  #why { background: var(--base); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  @media(max-width:900px) { .why-grid { grid-template-columns: 1fr; gap: 40px; } }
+  .why-left .section-title { margin-bottom: 60px; }
+  .why-para { color: var(--muted); font-size: 17px; line-height: 1.7; font-weight: 400; margin-top: 40px; margin-bottom: 60px; }
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex; align-items: center; gap: 14px; padding: 20px 0;
+    font-size: 17px; font-weight: 500; border-bottom: 1px solid var(--border-s); color: var(--text);
+  }
+  .checklist li:first-child { border-top: 1px solid var(--border-s); }
+  .check-icon { color: var(--accent); flex-shrink: 0; }
+  .why-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .why-stat-card {
+    background: var(--card); border: 1px solid var(--border-s); border-radius: 8px;
+    padding: 36px 24px; text-align: center; transition: border-color .3s;
+  }
+  .why-stat-card:hover { border-color: var(--accent); }
+  .why-stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 52px; color: var(--accent); line-height: 1; }
+  .why-stat-label { font-size: 14px; color: var(--muted); margin-top: 6px; font-weight: 500; letter-spacing: .04em; }
+
+  /* REVIEWS */
+  #reviews { background: var(--mid); }
+  .carousel-wrap { position: relative; max-width: 900px; margin: 0 auto; }
+  .carousel-slides { overflow: hidden; border-radius: 8px; }
+  .carousel-slide {
+    display: none; background: var(--card); border: 1px solid var(--border-s);
+    padding: 48px 52px; border-radius: 8px;
+  }
+  .carousel-slide.active { display: block; }
+  .stars { color: var(--accent); font-size: 20px; margin-bottom: 20px; letter-spacing: 2px; }
+  .review-text { font-size: 18px; font-weight: 400; line-height: 1.75; color: var(--text); font-style: italic; margin-bottom: 28px; }
+  .review-meta { display: flex; align-items: center; gap: 14px; }
+  .review-avatar {
+    width: 44px; height: 44px; border-radius: 50%; background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: #fff; flex-shrink: 0;
+  }
+  .review-name { font-weight: 700; font-size: 17px; }
+  .review-when { font-size: 13px; color: var(--muted); font-family: 'DM Mono', monospace; }
+  .carousel-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 32px; }
+  .car-btn {
+    width: 44px; height: 44px; border-radius: 50%; background: var(--card);
+    border: 1px solid var(--border-s); color: var(--text); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s, border-color .2s;
+  }
+  .car-btn:hover { background: var(--accent); border-color: var(--accent); }
+  .car-dots { display: flex; gap: 8px; }
+  .car-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--muted);
+    cursor: pointer; transition: background .2s, transform .2s; border: none;
+  }
+  .car-dot.active { background: var(--accent); transform: scale(1.3); }
+
+  /* EMERGENCY */
+  #emergency {
+    background: linear-gradient(135deg, #0e1a2e 0%, #0d1117 100%);
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  }
+  .emergency-inner { text-align: center; padding: 80px 24px; }
+  @media(max-width:768px) { .emergency-inner { padding: 60px 24px; } }
+  .emergency-label { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .22em; color: var(--accent); text-transform: uppercase; margin-bottom: 16px; }
+  .emergency-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(32px, 5vw, 60px); margin-bottom: 12px; }
+  .emergency-phone {
+    font-family: 'Bebas Neue', sans-serif; font-size: clamp(48px, 9vw, 100px);
+    color: var(--accent); letter-spacing: .04em; line-height: 1; display: block; transition: color .2s;
+  }
+  .emergency-phone:hover { color: var(--accent-h); }
+  .emergency-sub { color: var(--muted); font-size: 16px; margin-top: 16px; }
+
+  /* CONTACT */
+  #contact { background: var(--mid); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 72px; }
+  @media(max-width:900px) { .contact-grid { grid-template-columns: 1fr; gap: 48px; } }
+  .contact-info-title { font-family: 'Bebas Neue', sans-serif; font-size: 36px; margin-bottom: 100px; }
+  @media(max-width:768px) { .contact-info-title { margin-bottom: 72px; } }
+  .contact-item { display: flex; gap: 16px; margin-bottom: 32px; }
+  .contact-icon { color: var(--accent); flex-shrink: 0; margin-top: 2px; }
+  .contact-item-title { font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; color: var(--muted); }
+  .contact-item-val { font-size: 17px; font-weight: 500; }
+  .contact-item-val a { transition: color .2s; }
+  .contact-item-val a:hover { color: var(--accent); }
+  .hours-grid { display: grid; gap: 4px; margin-top: 8px; }
+  .hours-row { display: flex; justify-content: space-between; font-size: 15px; gap: 16px; }
+  .hours-row span:first-child { color: var(--muted); }
+  .hours-row span:last-child { font-weight: 600; font-family: 'DM Mono', monospace; font-size: 13px; }
+
+  /* FORM */
+  .form-title { font-family: 'Bebas Neue', sans-serif; font-size: 36px; margin-bottom: 32px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width:600px) { .form-row { grid-template-columns: 1fr; } }
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .form-group label { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-family: 'DM Mono', monospace; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: var(--card); border: 1px solid var(--border-s); border-radius: 4px;
+    color: var(--text); padding: 14px 16px; font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px; outline: none; transition: border-color .2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--accent); }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-group select option { background: var(--card); }
+  .form-submit {
+    width: 100%; background: #1a2e45; color: rgba(240,244,248,0.35); border: 1px solid rgba(42,127,212,0.15); border-radius: 4px;
+    padding: 18px; font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: .12em;
+    cursor: not-allowed; transition: background .25s, color .25s, border-color .25s, transform .2s; margin-top: 8px;
+  }
+  .form-submit.ready {
+    background: var(--accent); color: #fff; border-color: var(--accent); cursor: pointer;
+  }
+  .form-submit.ready:hover { background: var(--accent-h); border-color: var(--accent-h); transform: translateY(-2px); }
+  .form-submit:disabled { cursor: not-allowed; }
+  .form-success {
+    display: none; text-align: center; padding: 32px;
+    background: rgba(42,127,212,0.1); border: 1px solid var(--accent);
+    border-radius: 8px; color: var(--text); font-size: 18px;
+  }
+
+  /* FOOTER */
+  footer { background: var(--base); border-top: 1px solid var(--border-s); padding: 64px 0 32px; }
+  .footer-grid { display: grid; grid-template-columns: 1.8fr 1fr 1fr; gap: 48px; margin-bottom: 56px; }
+  @media(max-width:768px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .footer-brand { grid-column: 1/-1; }
+  }
+  .footer-brand .logo-wrap { margin-bottom: 16px; }
+  .footer-tagline { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 300px; margin-top: 8px; }
+  .footer-addr { color: var(--muted); font-size: 14px; margin-top: 16px; line-height: 1.6; }
+  .footer-col-title { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a { font-size: 15px; color: var(--muted); transition: color .2s; }
+  .footer-col ul li a:hover { color: var(--text); }
+  .footer-bottom { border-top: 1px solid var(--border-s); padding-top: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .footer-copy { font-size: 13px; color: var(--muted); font-family: 'DM Mono', monospace; }
+
+  /* FLOAT CALL */
+  #float-call {
+    position: fixed; bottom: 28px; right: 28px; z-index: 800;
+    display: flex; align-items: center; gap: 10px;
+    background: var(--accent); color: #fff; padding: 14px 22px; border-radius: 48px;
+    box-shadow: 0 8px 32px rgba(42,127,212,0.45);
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 16px;
+    letter-spacing: .06em; text-transform: uppercase;
+    animation: pulse 2.5s ease-in-out infinite; transition: background .2s, transform .2s;
+  }
+  #float-call:hover { background: var(--accent-h); transform: scale(1.04); animation: none; }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 8px 32px rgba(42,127,212,0.45); }
+    50% { box-shadow: 0 8px 48px rgba(42,127,212,0.8); }
+  }
+  .float-num { display: inline; }
+  @media(max-width:600px) {
+    #float-call { padding: 0; border-radius: 50%; width: 52px; height: 52px; justify-content: center; }
+    .float-num { display: none; }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(36px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media(max-width:768px) { .nav-links { display: none; } .burger { display: flex; } }
+  @media(max-width:480px) { .hero-stats { flex-wrap: wrap; } .stat-item { flex: 0 0 50%; border-right: none; border-bottom: 1px solid var(--border-s); } .carousel-slide { padding: 32px 24px; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="logo-wrap">
+      <div class="logo-mark">
+        <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="44" height="44" rx="8" fill="#111c2d"/>
+          <path d="M22 5L8 11v10c0 8.5 5.8 16.5 14 19 8.2-2.5 14-10.5 14-19V11L22 5Z" fill="none" stroke="#2a7fd4" stroke-width="1.5"/>
+          <path d="M19 28c0-3 2-5 3-7 1 2 3 2.5 2 5s-2 4-3 4-2-1-2-2Z" fill="#2a7fd4" opacity=".9"/>
+          <path d="M22 31c-2 0-4-2-4-4.5 0-2 1.5-3.5 2-5 .5 1 2 2 2 4 0 1-.5 2-1 2.5.5.5 1 1 1 1.5S23 31 22 31Z" fill="#4a9ae8" opacity=".6"/>
+          <line x1="28" y1="20" x2="28" y2="28" stroke="#2a7fd4" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="24.5" y1="22" x2="31.5" y2="26" stroke="#2a7fd4" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="24.5" y1="26" x2="31.5" y2="22" stroke="#2a7fd4" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="28" cy="24" r="1.4" fill="#2a7fd4"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-abbr">MHAC</span>
+        <span class="logo-full">Minneapolis Heating &amp; Air Conditioning</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#why">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:+16513164972" class="nav-cta">Call Now</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services">Services</a>
+  <a href="#why">About</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#contact">Contact</a>
+  <a href="tel:+16513164972" class="m-cta">(651) 316-4972</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Minneapolis HVAC Experts</p>
+    <div class="hero-headline-wrap">
+      <span class="hero-line l1">Twin Cities'</span>
+      <span class="hero-line l2">Heating &amp; Cooling</span>
+      <span class="hero-line l3">Specialists.</span>
+    </div>
+    <p class="hero-sub">Fast, reliable HVAC service across Minneapolis and the Twin Cities. From emergency repairs to full system installs — we've got you covered, every season.</p>
+    <div class="hero-btns">
+      <a href="tel:+16513164972" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.1a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+        (651) 316-4972
+      </a>
+      <a href="#contact" class="btn-outline">
+        Free Estimate
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="trust-badges">
+      <div class="badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+        Licensed &amp; Insured
+      </div>
+      <div class="badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Same-Day Service
+      </div>
+      <div class="badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        5-Star Google Rated
+      </div>
+      <div class="badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Serving Twin Cities
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">7+</div>
+        <div class="stat-label">Years in Minneapolis</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5&#9733;</div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Emergency Service</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Licensed &amp; Insured</div>
+      </div>
+    </div>
+  </div>
+  <!-- Minneapolis skyline silhouette -->
+  <svg class="city-silhouette" viewBox="0 0 1440 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,180 L0,130 L20,130 L20,100 L35,100 L35,85 L45,85 L45,100 L60,100 L60,115 L75,115 L75,90 L85,90 L85,70 L92,70 L92,55 L99,55 L99,70 L106,70 L106,90 L115,90 L115,110 L130,110 L130,80 L142,80 L142,62 L150,62 L150,45 L158,45 L158,62 L165,62 L165,80 L178,80 L178,100 L195,100 L195,75 L210,75 L210,55 L220,55 L220,40 L228,40 L228,25 L236,25 L236,40 L244,40 L244,55 L255,55 L255,75 L268,75 L268,95 L280,95 L280,70 L295,70 L295,50 L305,50 L305,35 L315,35 L315,50 L325,50 L325,70 L340,70 L340,90 L355,90 L355,65 L370,65 L370,48 L380,48 L380,32 L390,32 L390,15 L398,15 L398,32 L406,32 L406,48 L418,48 L418,65 L432,65 L432,88 L448,88 L448,62 L462,62 L462,44 L472,44 L472,62 L482,62 L482,82 L495,82 L495,60 L510,60 L510,42 L520,42 L520,60 L530,60 L530,78 L545,78 L545,55 L560,55 L560,72 L575,72 L575,50 L585,50 L585,35 L595,35 L595,50 L605,50 L605,72 L620,72 L620,92 L635,92 L635,68 L650,68 L650,50 L660,50 L660,68 L670,68 L670,88 L685,88 L685,65 L700,65 L700,45 L710,45 L710,30 L720,30 L720,15 L728,15 L728,30 L736,30 L736,45 L748,45 L748,65 L762,65 L762,85 L778,85 L778,62 L793,62 L793,44 L803,44 L803,62 L813,62 L813,80 L828,80 L828,58 L843,58 L843,40 L853,40 L853,58 L863,58 L863,78 L878,78 L878,55 L893,55 L893,72 L908,72 L908,50 L918,50 L918,35 L928,35 L928,50 L938,50 L938,68 L952,68 L952,90 L965,90 L965,65 L980,65 L980,48 L990,48 L990,65 L1000,65 L1000,85 L1015,85 L1015,60 L1030,60 L1030,42 L1040,42 L1040,28 L1050,28 L1050,42 L1060,42 L1060,60 L1075,60 L1075,80 L1090,80 L1090,55 L1105,55 L1105,70 L1120,70 L1120,48 L1130,48 L1130,32 L1140,32 L1140,48 L1150,48 L1150,68 L1165,68 L1165,88 L1180,88 L1180,65 L1195,65 L1195,48 L1205,48 L1205,65 L1215,65 L1215,82 L1230,82 L1230,60 L1245,60 L1245,78 L1260,78 L1260,55 L1270,55 L1270,40 L1280,40 L1280,55 L1290,55 L1290,75 L1305,75 L1305,95 L1320,95 L1320,70 L1335,70 L1335,88 L1350,88 L1350,65 L1365,65 L1365,85 L1380,85 L1380,105 L1400,105 L1400,130 L1440,130 L1440,180 Z" fill="#0d1117"/>
+  </svg>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+  <div class="container">
+    <p class="section-eyebrow reveal">What We Do</p>
+    <h2 class="section-title reveal">Our HVAC Services</h2>
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+            <path d="M16.5 3.5A9 9 0 0 1 21 12"/><path d="M7.5 3.5A9 9 0 0 0 3 12"/>
+          </svg>
+        </div>
+        <h3 class="service-name">A/C System Repair</h3>
+        <p class="service-desc">Rapid diagnosis and expert repair of all central air conditioning systems. We restore your cool fast — often same day — so Minnesota summers don't slow you down.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+            <path d="M12 7v2M10 9h4"/>
+          </svg>
+        </div>
+        <h3 class="service-name">Heating System Installation</h3>
+        <p class="service-desc">Full furnace and heat pump installations sized right for your home. Energy-efficient units, clean work, and a system built to handle Minneapolis winters.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            <circle cx="12" cy="12" r="4"/>
+          </svg>
+        </div>
+        <h3 class="service-name">Heating System Maintenance</h3>
+        <p class="service-desc">Preventative tune-ups that keep your furnace or boiler running safely and efficiently all season long. Catch small issues before they become costly breakdowns.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3L14.5 4Z"/>
+            <line x1="12" y1="10" x2="12" y2="16"/><line x1="9" y1="13" x2="15" y2="13"/>
+          </svg>
+        </div>
+        <h3 class="service-name">Heating System Repair</h3>
+        <p class="service-desc">No-heat emergencies handled promptly. Our technicians diagnose and fix furnaces, boilers, and heat pumps — with parts stocked to get you warm without delay.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" class="section">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-left">
+        <p class="section-eyebrow reveal">Why Minneapolis Chooses Us</p>
+        <h2 class="section-title reveal">Reliable HVAC You Can Count On</h2>
+        <p class="why-para reveal">Since we opened our doors in Minneapolis, we've built a reputation on showing up on time, doing the job right the first time, and treating every home like our own. No upsells, no surprises — just honest HVAC service from licensed professionals who care about the Twin Cities community.</p>
+        <ul class="checklist reveal">
+          <li>
+            <span class="check-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            Same-day and emergency appointments available
+          </li>
+          <li>
+            <span class="check-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            Upfront, transparent pricing — no hidden fees
+          </li>
+          <li>
+            <span class="check-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            State-licensed and fully insured technicians
+          </li>
+          <li>
+            <span class="check-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            Appointment reminders with technician photo
+          </li>
+          <li>
+            <span class="check-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            Clean, respectful work — we treat your home with care
+          </li>
+          <li>
+            <span class="check-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            All work backed by our satisfaction guarantee
+          </li>
+        </ul>
+      </div>
+      <div class="why-right reveal">
+        <div class="why-stats">
+          <div class="why-stat-card">
+            <div class="why-stat-num">7+</div>
+            <div class="why-stat-label">Years Serving Minneapolis</div>
+          </div>
+          <div class="why-stat-card">
+            <div class="why-stat-num">5&#9733;</div>
+            <div class="why-stat-label">Google Rating</div>
+          </div>
+          <div class="why-stat-card">
+            <div class="why-stat-num">Same</div>
+            <div class="why-stat-label">Day Service Available</div>
+          </div>
+          <div class="why-stat-card">
+            <div class="why-stat-num">100%</div>
+            <div class="why-stat-label">Licensed &amp; Insured</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="section">
+  <div class="container">
+    <p class="section-eyebrow reveal">What Our Customers Say</p>
+    <h2 class="section-title reveal">Real Minneapolis Reviews</h2>
+    <div class="carousel-wrap reveal">
+      <div class="carousel-slides" id="carouselSlides">
+
+        <div class="carousel-slide active">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"Our experience with the HVAC technician was outstanding. They arrived promptly and installed the new thermostat in just under an hour. The technician was friendly and explained the entire setup process with patience."</p>
+          <div class="review-meta">
+            <div class="review-avatar">JE</div>
+            <div>
+              <div class="review-name">Janiyah Easton</div>
+              <div class="review-when">2 months ago &middot; Google Review</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"From the moment the technician arrived, everything was handled in a professional manner. He listened carefully to our concerns and inspected the unit thoroughly. The repair was done efficiently and neatly. The system has been performing reliably ever since."</p>
+          <div class="review-meta">
+            <div class="review-avatar">KG</div>
+            <div>
+              <div class="review-name">Kingston Giuliana</div>
+              <div class="review-when">3 months ago &middot; Google Review</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"After years of neglect, our vents were a mess, but now they're spotless, and the air feels fresher. The technician arrived within 45 minutes and was incredibly thorough. Highly recommended!"</p>
+          <div class="review-meta">
+            <div class="review-avatar">JD</div>
+            <div>
+              <div class="review-name">Jazlene Demoss</div>
+              <div class="review-when">4 months ago &middot; Google Review</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"I called on a Saturday morning due to my heater acting up and they had someone come out the same day. Our tech, Kev, took his time and explained all of our options and was very professional."</p>
+          <div class="review-meta">
+            <div class="review-avatar">CS</div>
+            <div>
+              <div class="review-name">Cynthia Sanders</div>
+              <div class="review-when">Google Review</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"I cannot recommend Kev and Eli highly enough. Our house had just been completed and we needed HVAC installed. From the very first visit to discuss what we needed and prepare an estimate, to the final installation — outstanding."</p>
+          <div class="review-meta">
+            <div class="review-avatar">BS</div>
+            <div>
+              <div class="review-name">Brandon Santos</div>
+              <div class="review-when">Google Review</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"A friend recommended calling and I'm glad I did. Awesome customer service from the initial call to the tech who arrived promptly the same day and was super knowledgeable. He got my unit back up and running quickly."</p>
+          <div class="review-meta">
+            <div class="review-avatar">BP</div>
+            <div>
+              <div class="review-name">Brenda Perez</div>
+              <div class="review-when">Google Review</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"Sent appointment reminder with technician photo, which is appreciated. On time and friendly, explained everything they would be doing and seemed very knowledgeable. The installation was FAST, and they were nice to the dogs."</p>
+          <div class="review-meta">
+            <div class="review-avatar">CF</div>
+            <div>
+              <div class="review-name">Cheryl Fuller</div>
+              <div class="review-when">Google Review</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"The crew from sales to installation was very professional and had great attention to detail. They made me feel comfortable about what they were doing and fixed it all up. We will definitely trust this company for any work we may need!"</p>
+          <div class="review-meta">
+            <div class="review-avatar">GH</div>
+            <div>
+              <div class="review-name">Grace Harvey</div>
+              <div class="review-when">Google Review</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"After a thorough check-up of my HVAC system, I can confidently say the difference in performance is noticeable. The technician was knowledgeable and efficient, finishing the job in just under an hour. The air feels crisper, and I'm grateful for the peace of mind."</p>
+          <div class="review-meta">
+            <div class="review-avatar">DG</div>
+            <div>
+              <div class="review-name">Dolores Gahagan</div>
+              <div class="review-when">1 week ago &middot; Google Review</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="carousel-controls">
+        <button class="car-btn" id="carPrev" aria-label="Previous review">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="car-dots" id="carDots"></div>
+        <button class="car-btn" id="carNext" aria-label="Next review">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMERGENCY CTA -->
+<section id="emergency">
+  <div class="emergency-inner">
+    <p class="emergency-label reveal">24/7 Emergency Service Available</p>
+    <h2 class="emergency-title reveal">HVAC Emergency? Don't Wait.</h2>
+    <a href="tel:+16513164972" class="emergency-phone reveal">(651) 316-4972</a>
+    <p class="emergency-sub reveal">Serving Minneapolis &amp; the Twin Cities &nbsp;&middot;&nbsp; Same-Day Appointments Available</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="container">
+    <p class="section-eyebrow reveal">Get In Touch</p>
+    <h2 class="section-title reveal">Request Service</h2>
+    <div class="contact-grid">
+
+      <div class="contact-left reveal">
+        <h3 class="contact-info-title">Contact Information</h3>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.1a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-title">Phone</div>
+            <div class="contact-item-val"><a href="tel:+16513164972">(651) 316-4972</a></div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-title">Address</div>
+            <div class="contact-item-val">
+              <a href="https://www.google.com/maps/place/Minneapolis+Heating+%26+Air+Conditioning/@44.9215919,-93.2151299,15948m/data=!3m1!1e3!4m10!1m2!2m1!1sMinneapolis+Heating+%26+Air+Conditioning!3m6!1s0x87f624427d11eb43:0x5290d0e8ffcccf99!8m2!3d44.9176965!4d-93.2159146!15sCiZNaW5uZWFwb2xpcyBIZWF0aW5nICYgQWlyIENvbmRpdGlvbmluZ5IBD2h2YWNfY29udHJhY3RvcuABAA!16s%2Fg%2F11f2r_rhxk?entry=ttu&g_ep=EgoyMDI2MDUyNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">4727 Hiawatha Ave<br>Minneapolis, MN 55406</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-title">Business Hours</div>
+            <div class="hours-grid">
+              <div class="hours-row"><span>Mon &ndash; Fri</span><span>8 AM &ndash; 8 PM</span></div>
+              <div class="hours-row"><span>Saturday</span><span>9 AM &ndash; 5 PM</span></div>
+              <div class="hours-row"><span>Sunday</span><span>9 AM &ndash; 5 PM</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-right">
+        <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="">
+          <input type="hidden" name="subject" value="New Service Request — Minneapolis Heating &amp; Air Conditioning">
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+          <h3 class="form-title reveal">Send Us a Message</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name *</label>
+              <input type="text" id="fname" name="first_name" required placeholder="John">
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name *</label>
+              <input type="text" id="lname" name="last_name" required placeholder="Smith">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required placeholder="john@example.com">
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="(612) 555-0100">
+          </div>
+          <div class="form-group">
+            <label for="service">Service Needed</label>
+            <select id="service" name="service">
+              <option value="">Select a service&hellip;</option>
+              <option>A/C System Repair</option>
+              <option>Heating System Installation</option>
+              <option>Heating System Maintenance</option>
+              <option>Heating System Repair</option>
+              <option>Emergency Service</option>
+              <option>Free Estimate</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Describe your issue or question&hellip;"></textarea>
+          </div>
+          <button type="submit" class="form-submit" id="formBtn" disabled>Send Message &rarr;</button>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2a7fd4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 16px;display:block"><circle cx="12" cy="12" r="10"/><polyline points="9 12 12 15 16 10"/></svg>
+          <strong>Message sent!</strong><br>We'll be in touch shortly.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="logo-wrap">
+          <div class="logo-mark">
+            <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" width="44" height="44">
+              <rect width="44" height="44" rx="8" fill="#111c2d"/>
+              <path d="M22 5L8 11v10c0 8.5 5.8 16.5 14 19 8.2-2.5 14-10.5 14-19V11L22 5Z" fill="none" stroke="#2a7fd4" stroke-width="1.5"/>
+              <path d="M19 28c0-3 2-5 3-7 1 2 3 2.5 2 5s-2 4-3 4-2-1-2-2Z" fill="#2a7fd4" opacity=".9"/>
+              <path d="M22 31c-2 0-4-2-4-4.5 0-2 1.5-3.5 2-5 .5 1 2 2 2 4 0 1-.5 2-1 2.5.5.5 1 1 1 1.5S23 31 22 31Z" fill="#4a9ae8" opacity=".6"/>
+              <line x1="28" y1="20" x2="28" y2="28" stroke="#2a7fd4" stroke-width="1.4" stroke-linecap="round"/>
+              <line x1="24.5" y1="22" x2="31.5" y2="26" stroke="#2a7fd4" stroke-width="1.4" stroke-linecap="round"/>
+              <line x1="24.5" y1="26" x2="31.5" y2="22" stroke="#2a7fd4" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="28" cy="24" r="1.4" fill="#2a7fd4"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-abbr">MHAC</span>
+            <span class="logo-full">Minneapolis Heating &amp; Air Conditioning</span>
+          </div>
+        </a>
+        <p class="footer-tagline">Minneapolis HVAC Experts — serving the Twin Cities with honest, reliable heating and cooling service.</p>
+        <p class="footer-addr">4727 Hiawatha Ave, Minneapolis, MN 55406</p>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-col-title">Services</div>
+        <ul>
+          <li><a href="#services">A/C System Repair</a></li>
+          <li><a href="#services">Heating Installation</a></li>
+          <li><a href="#services">Heating Maintenance</a></li>
+          <li><a href="#services">Heating Repair</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-col-title">Company</div>
+        <ul>
+          <li><a href="#why">About Us</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="tel:+16513164972">(651) 316-4972</a></li>
+          <li><a href="https://www.google.com/maps/place/Minneapolis+Heating+%26+Air+Conditioning/@44.9215919,-93.2151299,15948m/data=!3m1!1e3!4m10!1m2!2m1!1sMinneapolis+Heating+%26+Air+Conditioning!3m6!1s0x87f624427d11eb43:0x5290d0e8ffcccf99!8m2!3d44.9176965!4d-93.2159146!15sCiZNaW5uZWFwb2xpcyBIZWF0aW5nICYgQWlyIENvbmRpdGlvbmluZ5IBD2h2YWNfY29udHJhY3RvcuABAA!16s%2Fg%2F11f2r_rhxk?entry=ttu&g_ep=EgoyMDI2MDUyNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Directions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">&copy; 2026 Minneapolis Heating &amp; Air Conditioning. All rights reserved.</span>
+      <span class="footer-copy">Licensed &amp; Insured &middot; Twin Cities, MN</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING CALL BUTTON -->
+<a href="tel:+16513164972" id="float-call" aria-label="Call Minneapolis Heating and Air Conditioning">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.1a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+  <span class="float-num">(651) 316-4972</span>
+</a>
+
+<script>
+// ── TICKER ──
+(function() {
+  const items = [
+    'A/C System Repair', 'Heating System Installation', 'Heating System Maintenance',
+    'Heating System Repair', 'Same-Day Service Available', '7+ Years in Minneapolis',
+    '5-Star Google Rated', 'Licensed & Insured', 'Twin Cities HVAC Experts',
+    '24/7 Emergency Service', 'Upfront Pricing', 'No Hidden Fees'
+  ];
+  const track = document.getElementById('tickerTrack');
+  let html = '';
+  [0, 1].forEach(function() {
+    items.forEach(function(t) {
+      html += '<span class="ticker-item">' + t + '<span class="ticker-dot"></span></span>';
+    });
+  });
+  track.innerHTML = html;
+})();
+
+// ── BURGER / MOBILE MENU ──
+var burger = document.getElementById('burger');
+var mobileMenu = document.getElementById('mobileMenu');
+burger.addEventListener('click', function() {
+  var isOpen = burger.classList.toggle('open');
+  if (isOpen) {
+    mobileMenu.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  } else {
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+});
+mobileMenu.querySelectorAll('a').forEach(function(a) {
+  a.addEventListener('click', function() {
+    burger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
+// ── SCROLL REVEAL ──
+var revealEls = document.querySelectorAll('.reveal');
+var ro = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      ro.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(function(el) { ro.observe(el); });
+
+// ── REVIEW CAROUSEL ──
+(function() {
+  var slides = Array.from(document.querySelectorAll('.carousel-slide'));
+  var dotsWrap = document.getElementById('carDots');
+  var cur = 0, timer;
+
+  slides.forEach(function(_, i) {
+    var d = document.createElement('button');
+    d.className = 'car-dot' + (i === 0 ? ' active' : '');
+    d.setAttribute('aria-label', 'Go to review ' + (i + 1));
+    d.addEventListener('click', function() { go(i); });
+    dotsWrap.appendChild(d);
+  });
+
+  function go(n) {
+    slides[cur].classList.remove('active');
+    dotsWrap.children[cur].classList.remove('active');
+    cur = ((n % slides.length) + slides.length) % slides.length;
+    slides[cur].classList.add('active');
+    dotsWrap.children[cur].classList.add('active');
+    resetTimer();
+  }
+
+  function resetTimer() {
+    clearInterval(timer);
+    timer = setInterval(function() { go(cur + 1); }, 5000);
+  }
+
+  document.getElementById('carPrev').addEventListener('click', function() { go(cur - 1); });
+  document.getElementById('carNext').addEventListener('click', function() { go(cur + 1); });
+  resetTimer();
+})();
+
+// ── FORM VALIDATION STATE ──
+(function() {
+  var form = document.getElementById('contactForm');
+  var btn = document.getElementById('formBtn');
+  var required = form.querySelectorAll('[required]');
+
+  function checkForm() {
+    var allFilled = Array.from(required).every(function(el) {
+      return el.value.trim() !== '';
+    });
+    if (allFilled) {
+      btn.classList.add('ready');
+      btn.disabled = false;
+    } else {
+      btn.classList.remove('ready');
+      btn.disabled = true;
+    }
+  }
+
+  required.forEach(function(el) {
+    el.addEventListener('input', checkForm);
+    el.addEventListener('change', checkForm);
+  });
+  checkForm();
+})();
+
+// ── CONTACT FORM ──
+(function() {
+  var form = document.getElementById('contactForm');
+  var success = document.getElementById('formSuccess');
+  var btn = document.getElementById('formBtn');
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    btn.textContent = 'Sending\u2026';
+    btn.disabled = true;
+    try {
+      var res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: new FormData(form)
+      });
+      var json = await res.json();
+      if (json.success) {
+        form.style.display = 'none';
+        success.style.display = 'block';
+      } else {
+        btn.textContent = 'Send Message \u2192';
+        btn.disabled = false;
+      }
+    } catch(err) {
+      btn.textContent = 'Send Message \u2192';
+      btn.disabled = false;
+    }
+  });
+})();
+
+// ── NAV TRANSPARENCY ──
+window.addEventListener('scroll', function() {
+  var nav = document.getElementById('nav');
+  nav.style.background = window.scrollY > 60
+    ? 'rgba(13,17,23,0.98)'
+    : 'rgba(13,17,23,0.92)';
+});
+</script>
+</body>
+</html>
